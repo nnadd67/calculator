@@ -75,6 +75,11 @@ class Calculator {
         }
     }
 
+    negate() {
+        if (this.currentOperand === '') return;
+        this.currentOperand = (parseFloat(this.currentOperand) * -1).toString();
+    }
+
     updateDisplay() {
         this.currentOperandTextElement.innerText =
             this.getDisplayNumber(this.currentOperand) || '0';
@@ -90,7 +95,7 @@ class Calculator {
 const numberButtons = document.querySelectorAll('[data-number]');
 const operationButtons = document.querySelectorAll('[data-operator]');
 const equalsButton = document.querySelector('[data-action="calculate"]');
-const deleteButton = document.querySelector('[data-action="delete"]');
+const negateButton = document.querySelector('[data-action="negate"]');
 const allClearButton = document.querySelector('[data-action="clear"]');
 const percentButton = document.querySelector('[data-action="percent"]');
 const previousOperandTextElement = document.getElementById('previous-operand');
@@ -122,14 +127,14 @@ allClearButton.addEventListener('click', button => {
     calculator.updateDisplay();
 });
 
-deleteButton.addEventListener('click', button => {
-    calculator.delete();
+negateButton.addEventListener('click', button => {
+    calculator.negate();
     calculator.updateDisplay();
 });
 
 percentButton.addEventListener('click', () => {
     if (calculator.currentOperand === '') return;
-    calculator.currentOperand = parseFloat(calculator.currentOperand) / 100;
+    calculator.currentOperand = (parseFloat(calculator.currentOperand) / 100).toString();
     calculator.updateDisplay();
 });
 
@@ -176,7 +181,8 @@ function findButtonByKey(key) {
     if (key === '*' || key === 'x') return document.querySelector(`[data-operator="×"]`);
     if (key === '/') return document.querySelector(`[data-operator="÷"]`);
     if (key === 'Enter' || key === '=') return document.querySelector(`[data-action="calculate"]`);
-    if (key === 'Backspace') return document.querySelector(`[data-action="delete"]`);
+    if (key === 'Backspace') return null;
+    if (key === 'n') return document.querySelector(`[data-action="negate"]`);
     if (key === 'Escape') return document.querySelector(`[data-action="clear"]`);
     return null;
 }
